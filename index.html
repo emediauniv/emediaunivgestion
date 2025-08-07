@@ -15,78 +15,6 @@
             alert(`Pointage enregistré avec succès pour ${day} à ${hour}`);
         }
 
-        function showAcademicManagement() {
-            hideAllContents();
-            document.getElementById('academic-management-content').classList.remove('hidden');
-            document.getElementById('page-title').textContent = 'Gestion Académique';
-        }
-
-        function showUEDetails(ueCode) {
-            const ueDetails = {
-                'UE101': {
-                    name: 'Fondamentaux du numérique',
-                    credits: 6,
-                    semester: 'S1',
-                    ecs: [
-                        {code: 'EC101', name: 'Algorithmique', hours: 30, teacher: 'Prof. Dupont'},
-                        {code: 'EC102', name: 'Bases de données', hours: 24, teacher: 'Prof. Martin'},
-                        {code: 'EC103', name: 'Réseaux', hours: 18, teacher: 'Prof. Leroy'}
-                    ]
-                },
-                'UE201': {
-                    name: 'Spécialisation Web',
-                    credits: 8,
-                    semester: 'S2', 
-                    ecs: [
-                        {code: 'EC201', name: 'Développement Frontend', hours: 36, teacher: 'Prof. Simon'},
-                        {code: 'EC202', name: 'Backend avancé', hours: 30, teacher: 'Prof. Laurent'}
-                    ]
-                },
-                'UE301': {
-                    name: 'Projet intégrateur',
-                    credits: 10,
-                    semester: 'S3',
-                    ecs: [
-                        {code: 'EC301', name: 'Gestion de projet', hours: 20, teacher: 'Prof. Dubois'},
-                        {code: 'EC302', name: 'Projet web', hours: 60, teacher: 'Prof. Simon'}
-                    ]
-                }
-            };
-
-            const content = `
-                <div>
-                    <h4 class="font-bold text-lg mb-2">${ueCode} - ${ueDetails[ueCode].name}</h4>
-                    <div class="flex space-x-4 mb-4">
-                        <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">${ueDetails[ueCode].credits} crédits</span>
-                        <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded">Semestre ${ueDetails[ueCode].semester}</span>
-                    </div>
-                    
-                    <table class="min-w-full divide-y divide-gray-200 mt-4">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Code EC</th>
-                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Intitulé</th>
-                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Heures</th>
-                                <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Enseignant</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            ${ueDetails[ueCode].ecs.map(ec => `
-                                <tr>
-                                    <td class="px-4 py-2 whitespace-nowrap text-sm font-medium">${ec.code}</td>
-                                    <td class="px-4 py-2 whitespace-nowrap text-sm">${ec.name}</td>
-                                    <td class="px-4 py-2 whitespace-nowrap text-sm">${ec.hours}h</td>
-                                    <td class="px-4 py-2 whitespace-nowrap text-sm">${ec.teacher}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-
-            document.getElementById('ue-details-content').innerHTML = content;
-        }
-
         function printReceipt() {
             const receiptContent = `
                 <div class="receipt-header">
@@ -355,15 +283,15 @@
                             </a>
                         </li>
                         <li class="mb-1">
-                            <a href="#" class="nav-item flex items-center p-2 rounded hover:bg-blue-700" onclick="showAcademicManagement()">
-                                <i class="fas fa-graduation-cap mr-3"></i>
-                                <span class="nav-text">Gestion Académique</span>
-                            </a>
-                        </li>
-                        <li class="mb-1">
                             <a href="#" class="nav-item flex items-center p-2 rounded hover:bg-blue-700" onclick="showPrograms()">
                                 <i class="fas fa-book mr-3"></i>
                                 <span class="nav-text">Programmes</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#" class="nav-item flex items-center p-2 rounded hover:bg-blue-700" onclick="showEnquiries()">
+                                <i class="fas fa-info-circle mr-3"></i>
+                                <span class="nav-text">Demandes de renseignements</span>
                             </a>
                         </li>
                     </ul>
